@@ -119,7 +119,6 @@ def check(name, args):
     if name in ("read_file", "write_file", "edit_file") and path.name.startswith(".env"):
         return "deny", f"{name} on a secrets file: {path}"
 
-    # git runs whatever .git/config tells it to, even on `git status`.
     if name in ("write_file", "edit_file") and ".git" in path.parts:
         return "ask", f"{name} inside .git: {path}"
 
