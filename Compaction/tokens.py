@@ -19,3 +19,6 @@ def context_size(chat , last_tokens , last_len):
     if last_tokens is None:
         return estimate_items(chat)
     return last_tokens + estimate_items(chat[last_len: ])
+
+def should_compact(size):
+    return settings.ENABLED and size > settings.CONTEXT_WINDOW - settings.RESERVE_TOKENS
