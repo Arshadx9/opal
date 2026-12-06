@@ -10,7 +10,7 @@ def as_dict(item):
 
 
 def estimate_item(item):
-    return len(json.dump(as_dict(item))) // CHARS_PER_TOKEN + 1 
+    return len(json.dumps(as_dict(item))) // CHARS_PER_TOKEN + 1 
 
 def estimate_items(items):
     return sum(estimate_item(item) for item in items)

@@ -8,7 +8,7 @@ def is_user_message(item):
 def is_valid_cut(chat , i):
     if i<= 0 or i > len(chat):
         return False
-    if as_dict(chat[i]).get("type") == "function_call_ouput":
+    if as_dict(chat[i]).get("type") == "function_call_output":
         return False
     if as_dict(chat[i]).get("type") == "reasoning":
         return False 
